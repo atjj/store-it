@@ -39,7 +39,7 @@ const Layout = ({
         </div>
       </section>
       <div className="max-w-[580px] px-4 lg:px-0 w-full mx-auto flex flex-col justify-center">
-        <div className="mx-auto mt-8 mb-15 lg:hidden">
+        <div className="mx-auto mt-7 mb-15 lg:hidden">
           <Image
             src={"/logo-full-brand.svg"}
             alt={"Logo"}
@@ -48,6 +48,7 @@ const Layout = ({
             className="h-auto w-[200px]"
           />
         </div>
+
         {children}
       </div>
     </div>

@@ -11,7 +11,7 @@
   --color-dark: #04050c;
   --color-dark-100: #131524;
   --color-slate-blue-gray: #333f4e;
-  --сolor-dusty-blue-gray: #a3b2c7;
+  --color-dusty-blue-gray: #a3b2c7;
   --color-light-100: #f2f5f9;
   --color-light-200: #f2f4f8;
 
@@ -147,40 +147,44 @@
     @apply font-sans;
   }
 
-  .h1 {
-    @apply text-[34px] leading-[42px] font-bold;
+  .shad-btn {
+    @apply bg-brand;
   }
-  .h2 {
-    @apply text-[24px] leading-[36px] font-bold;
-  }
-  .h3 {
-    @apply text-[20px] leading-[28px] font-medium;
-  }
-  .h4 {
-    @apply text-[18px] leading-[20px] font-medium;
-  }
-  .h5 {
-    @apply text-[16px] leading-[24px] font-semibold;
-  }
-  .subtitle-1 {
-    @apply text-[16px] leading-[24px] font-medium;
-  }
-  .subtitle-2 {
-    @apply text-[14px] leading-[20px] font-semibold;
-  }
-  .body-1 {
-    @apply text-[16px] leading-[24px] font-normal;
-  }
-  .body-2 {
-    @apply text-[14px] leading-[20px] font-normal;
-  }
-  .button {
-    @apply text-[14px] leading-[20px] font-medium;
-  }
-  .caption {
-    @apply text-[12px] leading-[16px] font-normal;
-  }
-  .overline {
-    @apply text-[10px] leading-[14px] font-normal;
-  }
+}
+
+@utility heading-1 {
+  @apply text-[34px] leading-[42px] font-bold;
+}
+@utility heading-2 {
+  @apply text-[24px] leading-[36px] font-bold;
+}
+@utility heading-3 {
+  @apply text-[20px] leading-[28px] font-medium;
+}
+@utility heading-4 {
+  @apply text-[18px] leading-[20px] font-medium;
+}
+@utility heading-5 {
+  @apply text-[16px] leading-[24px] font-semibold;
+}
+@utility subtitle-1 {
+  @apply text-[16px] leading-[24px] font-medium;
+}
+@utility subtitle-2 {
+  @apply text-[14px] leading-[20px] font-semibold;
+}
+@utility body-1 {
+  @apply text-[16px] leading-[24px] font-normal;
+}
+@utility body-2 {
+  @apply text-[14px] leading-[20px] font-normal;
+}
+@utility button {
+  @apply text-[14px] leading-[20px] font-medium;
+}
+@utility caption {
+  @apply text-[12px] leading-[16px] font-normal;
+}
+@utility overline {
+  @apply text-[10px] leading-[14px] font-normal;
 }
