@@ -16,7 +16,7 @@ import {
 
 import Link from "next/link";
 import Image from "next/image";
-import { createAccount } from "@/lib/actions/user.actions";
+import { createAccount, signInUser } from "@/lib/actions/user.actions";
 import { useState } from "react";
 import OtpModal from "./otp-modal";
 
@@ -50,11 +50,15 @@ function AuthForm({ type }: { type: "sign-in" | "sign-up" }) {
     setLoading(true);
     setError("");
     try {
-      const user = await createAccount({
-        fullName: data.fullname || "",
-        email: data.email,
-      });
+      const user =
+        type === "sign-up"
+          ? await createAccount({
+              fullName: data.fullname || "",
+              email: data.email,
+            })
+          : await signInUser({ email: data.email });
       setAccountId(user.accountId);
+      console.log(user);
     } catch (error) {
       console.log(error);
       setError("Error");

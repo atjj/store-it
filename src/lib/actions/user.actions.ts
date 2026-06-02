@@ -1,9 +1,10 @@
 "use server";
 
 import { ID, Query } from "node-appwrite";
-import { createAdminClient } from "../appwrite";
+import { createAdminClient, createSessionClient } from "../appwrite";
 import { appwriteConfig } from "../appwrite/config";
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 
 const getUserByEmail = async (email: string) => {
   const { databases } = await createAdminClient();
@@ -15,6 +16,21 @@ const getUserByEmail = async (email: string) => {
   });
 
   return result.total > 0 ? result.rows[0] : null;
+};
+
+export const getCurrentUser = async () => {
+  const { databases, account } = await createSessionClient();
+
+  const result = await account.get();
+  const user = await databases.listRows({
+    databaseId: appwriteConfig.databaseId,
+    tableId: appwriteConfig.usersTable,
+    queries: [Query.equal("accountId", result.$id)],
+  });
+
+  if (user.total <= 0) return null;
+
+  return JSON.parse(JSON.stringify(user.rows[0]));
 };
 
 export const sendEmailOTP = async ({ email }: { email: string }) => {
@@ -51,7 +67,7 @@ export const createAccount = async ({
       data: {
         fullName,
         email,
-        avatar: "",
+        avatar: "https://cdn-icons-png.flaticon.com/512/6858/6858504.png",
         accountId,
       },
     });
@@ -87,6 +103,36 @@ export const verifySecret = async ({
       JSON.stringify({
         sessionId: session.$id,
       }),
+    );
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const signOutUser = async () => {
+  const { account } = await createSessionClient();
+  try {
+    await account.deleteSession({
+      sessionId: "current",
+    });
+    (await cookies()).delete("appwrite-session");
+  } catch (error) {
+    console.log(error);
+  } finally {
+    redirect("/sign-in");
+  }
+};
+
+export const signInUser = async ({ email }: { email: string }) => {
+  try {
+    const existingUser = await getUserByEmail(email);
+    if (existingUser) {
+      await sendEmailOTP({ email });
+      return JSON.parse(JSON.stringify({ accountId: existingUser.accountId }));
+    }
+
+    return JSON.parse(
+      JSON.stringify({ accountId: null, error: "User not found" }),
     );
   } catch (error) {
     console.log(error);

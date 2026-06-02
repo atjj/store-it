@@ -8,7 +8,7 @@ const Layout = ({
 }>) => {
   return (
     <div className="flex min-h-screen">
-      <section className="hidden lg:block p-10 bg-brand w-2/5">
+      <section className="hidden md:block p-10 bg-brand w-2/5">
         <div className="max-w-[430px]">
           <div>
             <Image
@@ -38,8 +38,8 @@ const Layout = ({
           </div>
         </div>
       </section>
-      <div className="max-w-[580px] px-4 lg:px-0 w-full mx-auto flex flex-col justify-center">
-        <div className="mx-auto mt-7 mb-15 lg:hidden">
+      <div className="max-w-[580px] px-4 md:px-0 w-full mx-auto flex flex-col justify-center">
+        <div className="mx-auto mt-7 mb-15 md:hidden">
           <Image
             src={"/logo-full-brand.svg"}
             alt={"Logo"}
