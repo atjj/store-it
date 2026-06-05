@@ -3,12 +3,18 @@ import FileUploader from "./file-uploader";
 import SearchInput from "./search-input";
 import { Button } from "./ui/button";
 import Image from "next/image";
-const Header = () => {
+const Header = ({
+  userId,
+  accountId,
+}: {
+  userId: string;
+  accountId: string;
+}) => {
   return (
     <header className="hidden py-[32px] md:flex md:justify-between md:items-center">
       <SearchInput />
       <div className="flex items-center">
-        <FileUploader />
+        <FileUploader ownerId={userId} accountId={accountId} />
         <form
           action={async () => {
             "use server";

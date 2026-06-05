@@ -17,10 +17,14 @@ const MobileNav = ({
   fullName,
   avatar,
   email,
+  $id: ownerId,
+  accountId,
 }: {
   fullName: string;
   avatar: string;
   email: string;
+  $id: string;
+  accountId: string;
 }) => {
   const pathname = usePathname();
 
@@ -118,7 +122,7 @@ const MobileNav = ({
               <p>Others</p>
             </Link>
           </nav>
-          <FileUploader />
+          <FileUploader ownerId={ownerId} accountId={accountId} />
           <Button
             variant="destructive"
             className="hover:bg-inherit cursor-pointer rounded-[30px] h-[40px] mt-4"
