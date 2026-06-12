@@ -2,11 +2,20 @@
 import Card from "@/components/card";
 import Sort from "@/components/sort";
 import { getFiles } from "@/lib/actions/file.actions";
+import { getFileTypesParams } from "@/lib/utils";
 
-const Page = async ({ params }: { params: Promise<{ type: string }> }) => {
+const Page = async ({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ type: string }>;
+  searchParams: Promise<{ searchText: string; sort: string; limit: number }>;
+}) => {
   const { type } = await params;
+  const { searchText, sort, limit } = await searchParams;
+  const types = getFileTypesParams(type) as FileType[];
 
-  const files = await getFiles();
+  const files = await getFiles({ types, searchText, sort, limit });
   console.log("files: ", files);
 
   return (
