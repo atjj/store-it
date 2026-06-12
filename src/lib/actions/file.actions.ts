@@ -1,11 +1,13 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use server";
 
 import { InputFile } from "node-appwrite/file";
 import { createAdminClient } from "../appwrite";
 import { appwriteConfig } from "../appwrite/config";
-import { ID } from "node-appwrite";
+import { ID, Models, Query } from "node-appwrite";
 import { constructFileUrl, getFileType } from "../utils";
 import { revalidatePath } from "next/cache";
+import { getCurrentUser } from "./user.actions";
 
 export const uploadFile = async ({
   file,
@@ -52,6 +54,98 @@ export const uploadFile = async ({
       });
     revalidatePath(path);
     return JSON.parse(JSON.stringify(newFile));
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const createQueries = (currentUser: any) => {
+  const queries = [
+    Query.or([
+      Query.equal("owner", [currentUser.$id]),
+      Query.contains("users", [currentUser.email]),
+    ]),
+    Query.select(["*", "owner.*"]),
+  ];
+
+  return queries;
+};
+
+export const getFiles = async () => {
+  const { databases } = await createAdminClient();
+  try {
+    const currentUser = await getCurrentUser();
+
+    if (!currentUser) throw new Error("User not found");
+    const queries = createQueries(currentUser);
+    const files = await databases.listRows({
+      databaseId: appwriteConfig.databaseId,
+      tableId: appwriteConfig.filesTable,
+      queries,
+    });
+
+    return JSON.parse(JSON.stringify(files));
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const renameFile = async ({ fileId, name, extension, path }: any) => {
+  const { databases } = await createAdminClient();
+  try {
+    const newName = `${name}.${extension}`;
+    const updatedFile = await databases.updateRow({
+      databaseId: appwriteConfig.databaseId,
+      tableId: appwriteConfig.filesTable,
+      rowId: fileId,
+      data: {
+        name: newName,
+      },
+    });
+    revalidatePath(path);
+    return JSON.parse(JSON.stringify(updatedFile));
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const updateFileUsers = async ({ fileId, emails, path }: any) => {
+  const { databases } = await createAdminClient();
+  try {
+    const updatedFile = await databases.updateRow({
+      databaseId: appwriteConfig.databaseId,
+      tableId: appwriteConfig.filesTable,
+      rowId: fileId,
+      data: {
+        users: emails,
+      },
+    });
+    revalidatePath(path);
+    return JSON.parse(JSON.stringify(updatedFile));
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const deleteFile = async ({ fileId, bucketFileId, path }: any) => {
+  const { databases, storage } = await createAdminClient();
+  try {
+    const deletedFile = await databases.deleteRow({
+      databaseId: appwriteConfig.databaseId,
+      tableId: appwriteConfig.filesTable,
+      rowId: fileId,
+    });
+
+    if (deletedFile) {
+      await storage.deleteFile({
+        bucketId: appwriteConfig.bucketId,
+        fileId: bucketFileId,
+      });
+    }
+
+    revalidatePath(path);
+    return JSON.parse(JSON.stringify({ status: "success" }));
   } catch (error) {
     console.log(error);
   }

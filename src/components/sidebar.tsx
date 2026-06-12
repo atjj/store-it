@@ -18,7 +18,7 @@ const Sidebar = ({
 
   return (
     /* px-[36px] py-[32px] */
-    <aside className="hidden remove-scrollbar overflow-auto md:block md:max-w-[70px] lg:max-w-[340px] w-full py-[32px] pl-[16px] lg:pl-[36px]  min-h-screen">
+    <aside className="hidden remove-scrollbar overflow-auto md:block md:max-w-[70px] lg:max-w-[250px] xl:max-w-[340px] w-full py-[32px] pl-[16px] lg:pl-[36px]  min-h-screen">
       <Link className="flex justify-center lg:justify-start" href="/">
         <Image
           src="/logo-full-brand.svg"

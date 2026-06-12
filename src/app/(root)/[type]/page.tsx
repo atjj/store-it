@@ -1,9 +1,35 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import Card from "@/components/card";
+import Sort from "@/components/sort";
+import { getFiles } from "@/lib/actions/file.actions";
+
 const Page = async ({ params }: { params: Promise<{ type: string }> }) => {
   const { type } = await params;
 
+  const files = await getFiles();
+  console.log("files: ", files);
+
   return (
     <>
-      <h1 className="heading-1 text-brand-100">{type}</h1>
+      <h1 className="heading-1 capitalize">{type}</h1>
+      <div className="flex justify-between mt-[10px]">
+        <p className="body-1">
+          Total: <span className="heading-5">12GB</span>
+        </p>
+        <div className="flex gap-[10px]">
+          <p>Sort by: </p>
+          <Sort />
+        </div>
+      </div>
+      {files.total > 0 ? (
+        <section className="mt-[46px] grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {files.rows.map((file: any) => (
+            <Card key={file.$id} file={file} />
+          ))}
+        </section>
+      ) : (
+        <p className="text-center mt-15">Not file uploaded</p>
+      )}
     </>
   );
 };
