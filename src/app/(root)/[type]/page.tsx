@@ -21,12 +21,12 @@ const Page = async ({
   return (
     <>
       <h1 className="heading-1 capitalize">{type}</h1>
-      <div className="flex justify-between mt-[10px]">
+      <div className="flex flex-col md:flex-row justify-between mt-[10px]">
         <p className="body-1">
           Total: <span className="heading-5">12GB</span>
         </p>
-        <div className="flex gap-[10px]">
-          <p>Sort by: </p>
+        <div className="flex gap-[10px] mt-3 items-center">
+          <p className="text-dusty-blue-gray body-2">Sort by: </p>
           <Sort />
         </div>
       </div>
