@@ -17,7 +17,6 @@ const Sidebar = ({
   const pathname = usePathname();
 
   return (
-    /* px-[36px] py-[32px] */
     <aside className="hidden remove-scrollbar overflow-auto md:block md:max-w-[70px] lg:max-w-[250px] xl:max-w-[340px] w-full py-[32px] pl-[16px] lg:pl-[36px]  min-h-screen">
       <Link className="flex justify-center lg:justify-start" href="/">
         <Image
@@ -25,6 +24,7 @@ const Sidebar = ({
           alt={"logo"}
           width={161}
           height={52}
+          loading="eager"
           className="h-auto hidden lg:block"
         />
         <Image

@@ -62,7 +62,7 @@ const ActionsDropdown = ({ file }: { file: any }) => {
     };
 
     success = await actions[option.value as keyof typeof actions]();
-    console.log(success);
+
     if (success) {
       setIsModalOpen(false);
     }

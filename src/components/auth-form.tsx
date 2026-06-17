@@ -58,7 +58,6 @@ function AuthForm({ type }: { type: "sign-in" | "sign-up" }) {
             })
           : await signInUser({ email: data.email });
       setAccountId(user.accountId);
-      console.log(user);
     } catch (error) {
       console.log(error);
       setError("Error");

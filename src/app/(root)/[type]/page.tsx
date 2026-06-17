@@ -16,7 +16,6 @@ const Page = async ({
   const types = getFileTypesParams(type) as FileType[];
 
   const files = await getFiles({ types, searchText, sort, limit });
-  console.log("files: ", files);
 
   return (
     <>

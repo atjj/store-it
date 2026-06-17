@@ -19,18 +19,22 @@ const getUserByEmail = async (email: string) => {
 };
 
 export const getCurrentUser = async () => {
-  const { databases, account } = await createSessionClient();
+  try {
+    const { databases, account } = await createSessionClient();
 
-  const result = await account.get();
-  const user = await databases.listRows({
-    databaseId: appwriteConfig.databaseId,
-    tableId: appwriteConfig.usersTable,
-    queries: [Query.equal("accountId", result.$id)],
-  });
+    const result = await account.get();
+    const user = await databases.listRows({
+      databaseId: appwriteConfig.databaseId,
+      tableId: appwriteConfig.usersTable,
+      queries: [Query.equal("accountId", result.$id)],
+    });
 
-  if (user.total <= 0) return null;
+    if (user.total <= 0) return null;
 
-  return JSON.parse(JSON.stringify(user.rows[0]));
+    return JSON.parse(JSON.stringify(user.rows[0]));
+  } catch (error) {
+    console.error(error);
+  }
 };
 
 export const sendEmailOTP = async ({ email }: { email: string }) => {

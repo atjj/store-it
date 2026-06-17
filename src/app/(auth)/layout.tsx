@@ -45,6 +45,7 @@ const Layout = ({
             alt={"Logo"}
             width={200}
             height={81}
+            loading="eager"
             className="h-auto w-[200px]"
           />
         </div>

@@ -30,7 +30,13 @@ const MobileNav = ({
 
   return (
     <header className="md:hidden py-[20px] px-4 flex items-center justify-between">
-      <Image src="/logo-brand.svg" alt="logo" width={40} height={40} />
+      <Image
+        src="/logo-brand.svg"
+        alt="logo"
+        width={40}
+        height={40}
+        className="h-auto"
+      />
 
       <Sheet>
         <SheetTrigger asChild>
